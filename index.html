@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+
+  <meta name="description" content="Construtor local de currículo com armazenamento no navegador e exportação de backup.">
+  <title>MEU PERFIL— Currículo</title>
+  <meta name="author" content="Iraê César Brandão - Desenvolvedor Luck Way Informática.">
+<!-- IMPORTAÇÃO LOGO LINKEDIN -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<!-- ESTILIZAÇÃO CSS EM STYLES -->
+  <link rel="stylesheet" href="styles.css">
+
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+
+ <!-- INÍCIO DO LOGO -->
+  <a href="#" class="logo-meu-perfil">
+    <svg class="logo-icone" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+      <defs>
+        <linearGradient id="gradientePerfil" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4f46e5"/>
+          <stop offset="100%" stop-color="#06b6d4"/>
+        </linearGradient>
+      </defs>
+      <!-- Fundo arredondado -->
+      <rect width="64" height="64" rx="18" fill="url(#gradientePerfil)"/>
+      <!-- Cabeça do avatar -->
+      <circle cx="32" cy="24" r="10" fill="#ffffff"/>
+      <!-- Ombros/Corpo do avatar -->
+      <path d="M16 50C16 41.1634 23.1634 34 32 34C40.8366 34 48 41.1634 48 50" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-texto">Meu<span>Perfil</span></span>
+  </a>
+  <!-- FIM DO LOGO -->
+
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <div>
+        <p class="eyebrow">CONSTRUTOR DE CURRÍCULO</p>
+        <h1>SEU PERFIL PROFISSIONAL,<br><em>do seu jeito.</em></h1>
+         <hr>
+        <p class="hero-copy">Organize experiências, competências e palavras-chave em um currículo claro, editável e pronto para impressão.</p>
+
+    <div class="container footer-inner">       <p  style="text-align:center; font-size: 15px;"><a href="https://br.linkedin.com/in/irae-        cesar-brandao-a2112b69"  style="color: blue;"> <i class="fa fa-linkedin-square" style="font-size: 25px;"  rel="noopener         noreferrer" aria-label="LinkedIn"></i></a>&ensp;   Desenvolvedor: Iraê César Brandão — &ensp;  Em: 15 dez. 2026. </p></div>
+  </div>
+
+
+      </div>
+      <div class="hero-actions">
+        <button class="button button-light" id="exportJsonBtn" type="button">↓ Backup JSON</button>
+        <button class="button button-primary" id="printBtn" type="button">Imprimir currículo</button>
+      </div>
+    </section>
+
+    <div class="privacy-note no-print" role="note">
+      <span class="notice-icon">ⓘ</span>
+      <div><strong>Privacidade em primeiro lugar.</strong> As informações são salvas localmente no armazenamento do navegador deste dispositivo. Não         há envio automático para um servidor. Faça backups regulares e evite usar dispositivos compartilhados.</div>
+    </div>
+
+    <div class="workspace">
+      <form id="resumeForm" class="editor no-print" autocomplete="on">
+        <div class="section-heading">
+          <div><p class="eyebrow">PREENCHIMENTO</p><h2>Monte seu perfil</h2></div>
+          <span class="autosave" id="saveStatus" aria-live="polite">Salvamento local ativo</span>
+        </div>
+
+        <section class="form-section">
+          <h3><span>01</span> Identificação e contato</h3>
+          <p class="section-help">Preencha apenas o que deseja compartilhar no currículo.</p>
+          <label>Nome completo<input name="fullName" type="text" maxlength="120" placeholder="Ex.: Maria da Silva"></label>
+          <label>Título profissional<input name="headline" type="text" maxlength="120" placeholder="Ex.: Desenvolvedora Web | PHP | Laravel"></label>
+          <label>Localização<input name="location" type="text" maxlength="120" placeholder="Cidade, Estado — opcional"></label>
+          <div class="privacy-options">
+            <label class="checkline"><input type="checkbox" name="hideEmail" checked> Não utilizar e-mail no currículo</label>
+            <label class="checkline"><input type="checkbox" name="hidePhone" checked> Não utilizar telefone no currículo</label>
+          </div>
+          <label>E-mail <span class="optional">opcional</span><input name="email" type="email" maxlength="160" placeholder="voce@exemplo.com"></label>
+          <label>Telefone <span class="optional">opcional</span><input name="phone" type="tel" maxlength="40" placeholder="(00) 00000-0000"></label>
+          <label>LinkedIn <span class="optional">opcional</span><input name="linkedin" type="url" maxlength="240" placeholder="https://www.linkedin.com/in/seu-perfil"></label>
+          <p class="field-hint">Você pode manter e-mail e telefone ocultos e informar somente o LinkedIn.</p>
+        </section>
+
+        <section class="form-section">
+          <h3><span>02</span> Resumo profissional</h3>
+          <label>Apresentação<textarea name="summary" rows="5" maxlength="1200" placeholder="Resuma sua experiência, especialidades, áreas de atuação e principais diferenciais."></textarea></label>
+        </section>
+
+        <section class="form-section">
+          <h3><span>03</span> Objetivo profissional</h3>
+          <label>Cargo ou área desejada<input name="objective" type="text" maxlength="180" placeholder="Ex.: Desenvolvedor Backend"></label>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row"><h3><span>04</span> Experiência profissional</h3><button class="text-button" type="button" data-add="experience">+ Adicionar</button></div>
+          <div id="experienceList" class="repeat-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row"><h3><span>05</span> Skills e palavras-chave</h3><button class="text-button" type="button" data-add="skill">+ Adicionar</button></div>
+          <p class="section-help">Inclua competências reais e termos presentes nas vagas de interesse. Separe por categoria se desejar.</p>
+          <div id="skillList" class="repeat-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row"><h3><span>06</span> Formação acadêmica</h3><button class="text-button" type="button" data-add="education">+ Adicionar</button></div>
+          <div id="educationList" class="repeat-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row"><h3><span>07</span> Cursos e certificações</h3><button class="text-button" type="button" data-add="certification">+ Adicionar</button></div>
+          <div id="certificationList" class="repeat-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row"><h3><span>08</span> Idiomas</h3><button class="text-button" type="button" data-add="language">+ Adicionar</button></div>
+          <div id="languageList" class="repeat-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row"><h3><span>09</span> Projetos e portfólio</h3><button class="text-button" type="button" data-add="project">+ Adicionar</button></div>
+          <div id="projectList" class="repeat-list"></div>
+        </section>
+
+        <section class="form-section">
+          <h3><span>10</span> Informações adicionais</h3>
+          <label>Outras informações relevantes <span class="optional">opcional</span><textarea name="additional" rows="3" maxlength="1000" placeholder="Disponibilidade, trabalho voluntário, publicações ou outras informações profissionais."></textarea></label>
+        </section>
+
+        <div class="editor-actions">
+          <button class="button button-primary" type="button" id="previewBtn">Atualizar prévia</button>
+          <button class="button button-outline" type="button" id="exportTxtBtn">Exportar texto</button>
+          <button class="button button-danger" type="button" id="clearBtn">Apagar dados locais</button>
+        </div>
+      </form>
+
+      <aside class="preview-column">
+        <div class="preview-top no-print"><div><p class="eyebrow">VISUALIZAÇÃO</p><h2>Prévia do currículo</h2></div><span class="preview-label">A4 · impressão</span></div>
+        <article id="resumePreview" class="resume-paper" aria-label="Prévia do currículo">
+          <div class="empty-preview"><div class="empty-icon">✳</div><h2>Seu currículo aparecerá aqui</h2><p>Preencha os campos ao lado. A prévia é atualizada automaticamente.</p></div>
+        </article>
+        <div class="print-tip no-print">Dica: na janela de impressão, escolha “Salvar como PDF” para gerar uma cópia em PDF.</div>
+      </aside>
+    </div>
+
+    <section class="tutorial no-print">
+      <details>
+           <summary   style=" display: inline-block;   border: 2px solid #111;   border-radius: 8px; padding: 8px 14px; background-color: #0A66C2 ; color: white">
+                     Como utilizar o projeto 
+              </summary>
+
+
+        <div class="tutorial-content">
+          <ol>
+            <li><strong>Preencha os campos:</strong> informe seus dados, experiências, formação, skills, keywords e projetos. Use “Adicionar” para incluir quantos registros precisar.</li>
+            <li><strong>Controle seus contatos:</strong> marque “Não utilizar e-mail” e/ou “Não utilizar telefone” para ocultar esses dados na prévia e na impressão. O LinkedIn pode ser informado sozinho.</li>
+            <li><strong>Revise a prévia:</strong> confira a organização e corrija informações antes de imprimir ou exportar.</li>
+            <li><strong>Faça backup:</strong> use “Backup JSON” para baixar um arquivo que poderá ser importado futuramente. Guarde-o em local seguro.</li>
+            <li><strong>Restaure seus dados:</strong> use o botão “Importar backup” no topo da página e selecione um arquivo JSON previamente exportado.</li>
+            <li><strong>Nota de Publicação no GitHub:</strong> São mantidos somente os arquivois correspondentes ao projeto, não havendo armazenamento de dados do ususário.  Os três arquivos correspondentes ao projeto são<code>index.html</code>, <code>styles.css</code> e <code>script.js</code> na mesma pasta. Feita a publicação no respositório do GitHub, em pasta em um repositório, sendo compartilhado a partir o GitHub Pages.</li>
+          </ol>
+
+          <p><strong>Armazenamento:</strong> os dados ficam no localStorage do navegador e são associados ao navegador e dispositivo utilizados (somente do usuário). Limpar dados do site, trocar de navegador ou dispositivo pode apagá-los. O backup JSON é a forma recomendada de preservação.</p>
+          <p><strong>Dados sensíveis:</strong> o sistema exibe alertas preventivos quando identifica padrões como documentos pessoais, dados bancários ou informações de saúde. Os alertas não bloqueiam o preenchimento: você decide se deseja continuar. A detecção é automática e pode falhar; revise manualmente o conteúdo.</p>
+        </div>
+
+      </details>
+    </section>
+
+    <section class="responsibility no-print">
+      <strong>Responsabilidade e finalidade</strong>
+      <p>Este projeto foi criado em formato transitório e para fins educacionais. O usuário é integralmente responsável pelos dados que decide inserir, revisar, armazenar, exportar, compartilhar ou publicar. Não insira informações de terceiros sem autorização. A ferramenta não oferece garantia de segurança absoluta, não realiza análise oficial de recrutamento e não substitui a revisão humana. O usuário deve manter seus próprios backups e avaliar os riscos antes de utilizar dispositivos compartilhados.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">       
+       <p  style="text-align:center; font-size: 12px;"> © 2026 — Iraê César Brandão (Dev)  (Page for academic purposes.) — <a href="license.html" style="color: #F1F5F9;">Licença Acadêmica (AREUL)</a></p></div>
+  </footer>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
